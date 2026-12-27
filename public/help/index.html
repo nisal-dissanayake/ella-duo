@@ -24,7 +24,7 @@ header p{margin:0 0 20px;font-size:18px;max-width:27em}
 .big{width:100%;min-height:68px;background:var(--cream);color:var(--ink);font-size:21px;font-weight:700;padding:12px 18px;line-height:1.3}
 .pl{margin:8px 0}fieldset{border:0;border-top:1.5px solid var(--cream);margin:20px 0 14px;padding:14px 0 0}legend{font-weight:700;font-size:20px;padding:0 10px 0 0}fieldset .small{margin:0 0 6px}
 dl{margin:14px 0 0}dt{font-size:15px}dd{margin:0 0 12px;font-size:21px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
-#fagree+span,#fhagree+span{font-size:15px;line-height:1.45}#s5 .big{margin-top:12px}.ok{background:var(--cream);color:var(--ink);border-radius:12px;padding:12px 16px!important;margin:0 0 18px!important;font-size:17px!important;font-weight:600;line-height:1.45;overflow-wrap:anywhere}#s8 .ok{margin:16px 0 0!important}header .small{margin:12px 0 0;font-size:15px}
+#fagree+span,#fhagree+span{font-size:15px;line-height:1.45}#s5 .big{margin-top:12px}.ok{background:var(--cream);color:var(--ink);border-radius:12px;padding:12px 16px!important;margin:0 0 18px!important;font-size:17px!important;font-weight:600;line-height:1.45;overflow-wrap:anywhere}#s8 .ok{margin:16px 0 0!important}#loc{font-size:15px!important;margin:4px 0 16px!important}header .small{margin:12px 0 0;font-size:15px}
 .line{background:none;border:1.5px solid currentColor;width:100%;margin-top:10px;font-weight:600;padding:8px}
 h2{font-size:20px;line-height:1.35;margin:28px 0 6px}
 .priv{margin:18px 0 28px;font-size:16px}main p{margin:0}
@@ -40,7 +40,7 @@ footer{background:var(--mid);padding-block:18px}footer p{margin:0}footer a{displ
 <div aria-live="polite">
 <div id="s0"><h1><span id="hi"></span> <span data-t="h"></span></h1><p data-t="lead"></p><button class="big" id="tell" data-t="tell"></button><p class="small" data-t="note"></p></div>
 <div id="s1" hidden><h1 data-t="ask"></h1>
-<label class="pl"><input type="checkbox" id="place" checked><span data-t="place"></span></label>
+<label class="pl"><input type="checkbox" id="place" checked><span data-t="place"></span></label><p class="ok" id="loc" hidden></p>
 <label class="ph"><span data-t="phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="07X XXX XXXX"></label>
 <button class="big" id="yes" data-t="yes"></button><button class="line" id="no" data-t="no"></button><p class="small" data-t="keep"></p></div>
 <div id="s2" hidden><h1 data-t="done"></h1><p data-t="stay"></p><p class="small" id="shared"></p></div>
@@ -72,7 +72,7 @@ footer{background:var(--mid);padding-block:18px}footer p{margin:0}footer a{displ
 // The Google web app address goes between the quotes. Empty = preview, nothing is sent.
 const API='https://script.google.com/macros/s/AKfycbxqaH_wThRZWILG2-Cm2q7OM_X-s9c3uzJf8GtK7DcnNulFTXP6y2_TGiM6bYcmqWtSzQ/exec';
 const T={
-en:{eRead:"Could not open it. Check your signal, or read the other side of the tag.",hshow:"Show my health note",fhl:"Health note (you can leave this empty)",fhp:"A helper who scans your tag can read this and show it to a doctor.",hp:"Health problem",ha:"Allergy",hm:"Medicine, and where it is",fhagree:"I agree that Ceylon Ella Co. keeps this health note online and shows it to a person who scans my tag.",eHealth:"To save the health note, please tick its box. Or leave it empty.",doc3:"You can also read my health note here.",bk:"Go back",own:"Is this your bag? Change your details",nh:"New bag? Register your tag.",nlead:"It takes one minute. Then a helper can reach your family in an emergency.",nbtn:"Register my tag",nhelp:"Helping someone? This tag is not registered yet. Read the other side of the tag.",
+en:{locWait:"Finding the place… If your phone asks, press Allow.",locOk:"✓ Place found. It is sent when you press Yes.",locDeny:"Location is blocked, so the place will not be sent. The alert still goes. To add the place, allow Location for this page and open it again.",locFail:"We could not find the place. Turn on Location on your phone, then untick and tick this box.",eRead:"Could not open it. Check your signal, or read the other side of the tag.",hshow:"Show my health note",fhl:"Health note (you can leave this empty)",fhp:"A helper who scans your tag can read this and show it to a doctor.",hp:"Health problem",ha:"Allergy",hm:"Medicine, and where it is",fhagree:"I agree that Ceylon Ella Co. keeps this health note online and shows it to a person who scans my tag.",eHealth:"To save the health note, please tick its box. Or leave it empty.",doc3:"You can also read my health note here.",bk:"Go back",own:"Is this your bag? Change your details",nh:"New bag? Register your tag.",nlead:"It takes one minute. Then a helper can reach your family in an emergency.",nbtn:"Register my tag",nhelp:"Helping someone? This tag is not registered yet. Read the other side of the tag.",
 fh:"Your details",fpin:"PIN from your email",eh:"First, your email",elead:"We send a PIN to your email, so only you can save or change your details.",eown:"Your own email",esend:"Send me a PIN",sent:"✓ PIN sent to {m}. Open your email, then type the PIN here. If you can’t see it, check the Spam folder.",sending:"Sending a PIN to {m}. This takes a few seconds…",sentk:"If {m} is the email you registered with, your PIN is there now. Check the Spam folder too.",fname:"Your first name",fmail:"Family member’s email",fagree:"I agree that Ceylon Ella Co. keeps these details to send emergency alerts. My family member agrees too.",fsave:"Save",fdel:"Remove my details",
 okh:"Your tag is ready.",okp:"We emailed your family member to tell them.",okw:"Now write your name and health note on the back of the tag, only what you want a helper to read.",rmh:"Your details are removed.",rmp:"The tag is empty again. You can register it any time.",
 ePin:"That PIN is not right, or it is too old. Check your email, or go back and get a new one.",eLock:"Too many tries. Please wait one hour.",eName:"Please write a first name, letters only.",eMail:"Please check the email address.",eAgree:"Please tick the box to agree.",
@@ -82,7 +82,7 @@ wait:"Sending…",done:"We sent the alert to my family.",stay:"Please stay close
 unset:"This tag is not set up yet.",unset2:"We cannot reach the family from here. Please read the other side of the tag.",
 eNet:"It was not sent. Check your signal and press the button again.",eJust:"Someone sent an alert a moment ago. The family has it.",ePhone:"Please check the phone number, or leave it empty.",eOther:"It was not sent. Please try again in a minute.",
 doc:"For the ambulance crew or doctor",doc2:"My health note is written on the other side of the tag.",priv:"My address and family contact are never shown here.",foot:"Emergency tag by Ceylon Ella Co. No app needed.",again:"Start again"},
-si:{eRead:"Open වුණේ නැහැ. Signal එක බලන්න, නැත්නම් tag එකේ අනිත් පැත්ත කියවන්න.",hshow:"මගේ සෞඛ්‍ය විස්තර පෙන්වන්න",fhl:"සෞඛ්‍ය විස්තර (හිස්ව තියන්නත් පුළුවන්)",fhp:"Tag එක scan කරන උදව්කාරයෙක්ට මේක කියවලා වෛද්‍යවරයෙක්ට පෙන්වන්න පුළුවන්.",hp:"සෞඛ්‍ය ගැටලුව",ha:"අසාත්මිකතා (Allergy)",hm:"බෙහෙත්, ඒවා තියෙන තැන",fhagree:"මේ සෞඛ්‍ය විස්තර Ceylon Ella Co. online තියාගෙන, මගේ tag එක scan කරන කෙනෙක්ට පෙන්වනවාට මම එකඟයි.",eHealth:"සෞඛ්‍ය විස්තර save කරන්න ඒ කොටුව tick කරන්න. නැත්නම් හිස්ව තියන්න.",doc3:"මගේ සෞඛ්‍ය විස්තර මෙතනිනුත් කියවන්න පුළුවන්.",bk:"ආපසු යන්න",own:"මේක ඔබේ bag එකද? විස්තර වෙනස් කරන්න",nh:"අලුත් bag එකක්ද? Tag එක register කරන්න.",nlead:"විනාඩියයි යන්නේ. ඊට පස්සේ හදිසියකදී උදව් කරන කෙනෙක්ට ඔබේ පවුලට දැනුම් දෙන්න පුළුවන්.",nbtn:"මගේ tag එක register කරන්න",nhelp:"කාටහරි උදව් කරනවද? මේ tag එක තාම register කරලා නැහැ. Tag එකේ අනිත් පැත්ත කියවන්න.",
+si:{locWait:"තැන හොයනවා… Phone එකෙන් ඇහුවොත් Allow ඔබන්න.",locOk:"✓ තැන හම්බුණා. ඔව් එබුවම ඒකත් යනවා.",locDeny:"Location block කරලා, ඒ නිසා තැන යන්නේ නැහැ. ඒත් alert එක යනවා. තැනත් යවන්න නම් මේ page එකට Location allow කරලා ආයෙත් open කරන්න.",locFail:"තැන හොයාගන්න බැරි වුණා. Phone එකේ Location on කරලා, මේ කොටුවේ tick එක අයින් කරලා ආයෙත් දාන්න.",eRead:"Open වුණේ නැහැ. Signal එක බලන්න, නැත්නම් tag එකේ අනිත් පැත්ත කියවන්න.",hshow:"මගේ සෞඛ්‍ය විස්තර පෙන්වන්න",fhl:"සෞඛ්‍ය විස්තර (හිස්ව තියන්නත් පුළුවන්)",fhp:"Tag එක scan කරන උදව්කාරයෙක්ට මේක කියවලා වෛද්‍යවරයෙක්ට පෙන්වන්න පුළුවන්.",hp:"සෞඛ්‍ය ගැටලුව",ha:"අසාත්මිකතා (Allergy)",hm:"බෙහෙත්, ඒවා තියෙන තැන",fhagree:"මේ සෞඛ්‍ය විස්තර Ceylon Ella Co. online තියාගෙන, මගේ tag එක scan කරන කෙනෙක්ට පෙන්වනවාට මම එකඟයි.",eHealth:"සෞඛ්‍ය විස්තර save කරන්න ඒ කොටුව tick කරන්න. නැත්නම් හිස්ව තියන්න.",doc3:"මගේ සෞඛ්‍ය විස්තර මෙතනිනුත් කියවන්න පුළුවන්.",bk:"ආපසු යන්න",own:"මේක ඔබේ bag එකද? විස්තර වෙනස් කරන්න",nh:"අලුත් bag එකක්ද? Tag එක register කරන්න.",nlead:"විනාඩියයි යන්නේ. ඊට පස්සේ හදිසියකදී උදව් කරන කෙනෙක්ට ඔබේ පවුලට දැනුම් දෙන්න පුළුවන්.",nbtn:"මගේ tag එක register කරන්න",nhelp:"කාටහරි උදව් කරනවද? මේ tag එක තාම register කරලා නැහැ. Tag එකේ අනිත් පැත්ත කියවන්න.",
 fh:"ඔබේ විස්තර",fpin:"Email එකට ආපු PIN එක",eh:"මුලින්ම ඔබේ email එක",elead:"ඔබේ email එකට PIN එකක් එවනවා. එතකොට විස්තර දාන්න, වෙනස් කරන්න පුළුවන් ඔබට විතරයි.",eown:"ඔබේම email එක",esend:"PIN එක එවන්න",sent:"✓ {m} එකට PIN එක යැව්වා. Email එක open කරලා PIN එක මෙතන type කරන්න. පේන්නේ නැත්නම් Spam folder එක බලන්න.",sending:"{m} එකට PIN එක යවනවා. තත්පර කීපයක් ඉන්න…",sentk:"{m} කියන්නේ ඔබ register වුණ email එක නම්, PIN එක දැන් එතන ඇති. Spam folder එකත් බලන්න.",fname:"ඔබේ මුල් නම",fmail:"පවුලේ කෙනෙක්ගේ email එක",fagree:"හදිසි alerts යවන්න මේ විස්තර තියාගන්න Ceylon Ella Co. එකට මම එකඟයි. පවුලේ කෙනාත් එකඟයි.",fsave:"Save කරන්න",fdel:"මගේ විස්තර මකන්න",
 okh:"ඔබේ tag එක ලෑස්තියි.",okp:"පවුලේ කෙනාට email එකකින් දැනුම් දුන්නා.",okw:"දැන් tag එකේ පිටිපස්සේ නමයි සෞඛ්‍ය විස්තරයි ලියන්න. උදව් කරන කෙනෙක් කියවනවාට කැමති දේවල් විතරක් ලියන්න.",rmh:"ඔබේ විස්තර මැකුවා.",rmp:"Tag එක ආයෙත් හිස්. ඕන වෙලාවක register කරන්න පුළුවන්.",
 ePin:"PIN එක වැරදියි, නැත්නම් පරණයි. Email එක බලන්න, නැත්නම් ආපසු ගිහින් අලුත් එකක් ගන්න.",eLock:"වාර වැඩියි. පැයකින් ආයෙත් උත්සාහ කරන්න.",eName:"මුල් නම අකුරු වලින් ලියන්න.",eMail:"Email එක හරිද බලන්න.",eAgree:"එකඟ නම් කොටුව tick කරන්න.",
@@ -92,7 +92,7 @@ wait:"යවනවා…",done:"මගේ පවුලට alert එක යැව
 unset:"මේ tag එක තාම සකස් කරලා නැහැ.",unset2:"මෙතනින් පවුලට දැනුම් දෙන්න බැහැ. Tag එකේ අනිත් පැත්ත කියවන්න.",
 eNet:"යැවුණේ නැහැ. Signal එක බලලා ආයෙත් button එක ඔබන්න.",eJust:"මීට පොඩ්ඩකට කලින් කවුරුහරි alert එකක් යැව්වා. පවුලට ඒක ගිහින්.",ePhone:"දුරකථන අංකය හරිද බලන්න, නැත්නම් හිස්ව තියන්න.",eOther:"යැවුණේ නැහැ. විනාඩියකින් ආයෙත් උත්සාහ කරන්න.",
 doc:"ගිලන් රථයේ අයට හෝ වෛද්‍යවරයාට",doc2:"මගේ සෞඛ්‍ය විස්තර tag එකේ අනිත් පැත්තේ ලියලා තියෙනවා.",priv:"මගේ ලිපිනයයි පවුලේ විස්තරයි මෙතන පෙන්වන්නේ නැහැ.",foot:"Ceylon Ella Co. හදිසි tag එක. App එකක් ඕන නැහැ.",again:"ආයෙත් මුල ඉඳන්"},
-ta:{eRead:"திறக்க முடியவில்லை. சிக்னலைப் பாருங்கள், அல்லது tag-இன் மறுபக்கத்தைப் படியுங்கள்.",hshow:"என் உடல்நலக் குறிப்பைக் காட்டு",fhl:"உடல்நலக் குறிப்பு (காலியாகவும் விடலாம்)",fhp:"Tag-ஐ scan செய்யும் உதவுபவர் இதைப் படித்து மருத்துவரிடம் காட்டலாம்.",hp:"உடல்நலப் பிரச்சினை",ha:"ஒவ்வாமை (Allergy)",hm:"மருந்து, அது இருக்கும் இடம்",fhagree:"இந்த உடல்நலக் குறிப்பை Ceylon Ella Co. online-இல் வைத்திருந்து, என் tag-ஐ scan செய்பவருக்குக் காட்ட ஒப்புக்கொள்கிறேன்.",eHealth:"உடல்நலக் குறிப்பைச் சேமிக்க அதன் பெட்டியைக் குறியிடுங்கள். அல்லது காலியாக விடுங்கள்.",doc3:"என் உடல்நலக் குறிப்பை இங்கேயும் படிக்கலாம்.",bk:"திரும்பிச் செல்",own:"இது உங்கள் பையா? விவரங்களை மாற்றவும்",nh:"புதிய பையா? Tag-ஐப் பதிவு செய்யுங்கள்.",nlead:"ஒரு நிமிடம் போதும். அவசரத்தில் உதவுபவர் உங்கள் குடும்பத்திற்குத் தெரிவிக்கலாம்.",nbtn:"என் tag-ஐப் பதிவு செய்",nhelp:"யாருக்காவது உதவுகிறீர்களா? இந்த tag இன்னும் பதிவு செய்யப்படவில்லை. Tag-இன் மறுபக்கத்தைப் படியுங்கள்.",
+ta:{locWait:"இடத்தைத் தேடுகிறோம்… போன் கேட்டால் Allow அழுத்துங்கள்.",locOk:"✓ இடம் கிடைத்தது. ஆம் அழுத்தும்போது அனுப்பப்படும்.",locDeny:"Location தடுக்கப்பட்டுள்ளது, அதனால் இடம் அனுப்பப்படாது. ஆனால் செய்தி செல்லும். இடத்தைச் சேர்க்க, இந்தப் பக்கத்திற்கு Location-ஐ அனுமதித்து மீண்டும் திறக்கவும்.",locFail:"இடத்தைக் கண்டுபிடிக்க முடியவில்லை. போனில் Location-ஐ இயக்கி, இந்தப் பெட்டியின் குறியை எடுத்து மீண்டும் இடுங்கள்.",eRead:"திறக்க முடியவில்லை. சிக்னலைப் பாருங்கள், அல்லது tag-இன் மறுபக்கத்தைப் படியுங்கள்.",hshow:"என் உடல்நலக் குறிப்பைக் காட்டு",fhl:"உடல்நலக் குறிப்பு (காலியாகவும் விடலாம்)",fhp:"Tag-ஐ scan செய்யும் உதவுபவர் இதைப் படித்து மருத்துவரிடம் காட்டலாம்.",hp:"உடல்நலப் பிரச்சினை",ha:"ஒவ்வாமை (Allergy)",hm:"மருந்து, அது இருக்கும் இடம்",fhagree:"இந்த உடல்நலக் குறிப்பை Ceylon Ella Co. online-இல் வைத்திருந்து, என் tag-ஐ scan செய்பவருக்குக் காட்ட ஒப்புக்கொள்கிறேன்.",eHealth:"உடல்நலக் குறிப்பைச் சேமிக்க அதன் பெட்டியைக் குறியிடுங்கள். அல்லது காலியாக விடுங்கள்.",doc3:"என் உடல்நலக் குறிப்பை இங்கேயும் படிக்கலாம்.",bk:"திரும்பிச் செல்",own:"இது உங்கள் பையா? விவரங்களை மாற்றவும்",nh:"புதிய பையா? Tag-ஐப் பதிவு செய்யுங்கள்.",nlead:"ஒரு நிமிடம் போதும். அவசரத்தில் உதவுபவர் உங்கள் குடும்பத்திற்குத் தெரிவிக்கலாம்.",nbtn:"என் tag-ஐப் பதிவு செய்",nhelp:"யாருக்காவது உதவுகிறீர்களா? இந்த tag இன்னும் பதிவு செய்யப்படவில்லை. Tag-இன் மறுபக்கத்தைப் படியுங்கள்.",
 fh:"உங்கள் விவரங்கள்",fpin:"Email-இல் வந்த PIN",eh:"முதலில் உங்கள் email",elead:"உங்கள் email-க்கு ஒரு PIN அனுப்புவோம். உங்களால் மட்டுமே விவரங்களைச் சேமிக்கவோ மாற்றவோ முடியும்.",eown:"உங்கள் சொந்த email",esend:"PIN அனுப்பு",sent:"✓ {m} முகவரிக்கு PIN அனுப்பினோம். Email-ஐத் திறந்து PIN-ஐ இங்கே எழுதுங்கள். இல்லையென்றால் Spam பகுதியைப் பாருங்கள்.",sending:"{m} முகவரிக்கு PIN அனுப்புகிறோம். சில வினாடிகள் ஆகும்…",sentk:"{m} நீங்கள் பதிவு செய்த email என்றால், PIN இப்போது அங்கே இருக்கும். Spam பகுதியையும் பாருங்கள்.",fname:"உங்கள் முதல் பெயர்",fmail:"குடும்ப உறுப்பினரின் email",fagree:"அவசரச் செய்திகளை அனுப்ப Ceylon Ella Co. இந்த விவரங்களை வைத்திருக்க ஒப்புக்கொள்கிறேன். என் குடும்ப உறுப்பினரும் ஒப்புக்கொள்கிறார்.",fsave:"சேமி",fdel:"என் விவரங்களை நீக்கு",
 okh:"உங்கள் tag தயார்.",okp:"உங்கள் குடும்ப உறுப்பினருக்கு email அனுப்பினோம்.",okw:"இப்போது tag-இன் பின்புறம் பெயரையும் உடல்நலக் குறிப்பையும் எழுதுங்கள். உதவுபவர் படிக்க விரும்புவதை மட்டும் எழுதுங்கள்.",rmh:"உங்கள் விவரங்கள் நீக்கப்பட்டன.",rmp:"Tag மீண்டும் காலியாக உள்ளது. எப்போது வேண்டுமானாலும் பதிவு செய்யலாம்.",
 ePin:"PIN தவறு, அல்லது பழையது. Email-ஐப் பாருங்கள், அல்லது திரும்பிச் சென்று புதியதைப் பெறுங்கள்.",eLock:"பல முறை முயன்றுவிட்டீர்கள். ஒரு மணி நேரம் கழித்து முயலுங்கள்.",eName:"முதல் பெயரை எழுத்துகளில் எழுதுங்கள்.",eMail:"Email முகவரியைச் சரிபார்க்கவும்.",eAgree:"ஒப்புக்கொள்ள பெட்டியைக் குறியிடுங்கள்.",
@@ -104,7 +104,7 @@ eNet:"அனுப்பப்படவில்லை. சிக்னலைப
 doc:"ஆம்புலன்ஸ் குழு அல்லது மருத்துவருக்கு",doc2:"என் உடல்நலக் குறிப்பு tag-இன் மறுபக்கத்தில் உள்ளது.",priv:"என் முகவரியும் குடும்ப விவரங்களும் இங்கே காட்டப்படாது.",foot:"Ceylon Ella Co. அவசர tag. App தேவையில்லை.",again:"மீண்டும் தொடங்கு"}};
 const ART={arch:'<path fill="#fff7ea" d="M0 220V100a100 100 0 0 1 200 0v120h-52V100a48 48 0 0 0-96 0v120z"/>',peak:'<path fill="#fff7ea" d="M0 220 78 40q22-40 44 0l78 180h-62l-38-96-38 96z"/>'};
 const $=i=>document.getElementById(i),R=document.documentElement;
-let L=/^(si|ta)/.exec(navigator.language||'')?.[0]||'en',step=0,busy=false,err='',name='',demo=false,code,id,res={},known=false,has=false,note=null;
+let L=/^(si|ta)/.exec(navigator.language||'')?.[0]||'en',step=0,busy=false,err='',name='',demo=false,code,id,res={},known=false,has=false,note=null,loc={s:''};
 const fresh=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12).padEnd(10,'0');
 const draw=()=>{
   const t=T[L],bag=code[0]==='p'?'peak':'arch';
@@ -116,6 +116,7 @@ const draw=()=>{
   [0,1,2,3,4,5,6,7,8].forEach(i=>$('s'+i).hidden=i!==step);$('main').hidden=step>4;if(has)document.querySelector('[data-t=doc2]').textContent=t.doc3;
   $('hshow').hidden=!has||!!note;$('hnote').hidden=!note;
   $('hnote').replaceChildren(...(note||[]).flatMap((v,i)=>{if(!v)return[];const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t[['hp','ha','hm'][i]];b.textContent=v;return[a,b]}));
+  $('loc').hidden=!(loc.s&&$('place').checked);$('loc').textContent=loc.s?t[loc.s==='wait'?'locWait':loc.s]:'';
   $('own').hidden=!(step===0&&known);$('fdel').hidden=!known;
   $('err').hidden=!err;$('err').textContent=err?t[err]:'';
   $('again').hidden=![2,6,7].includes(step);['fsave','fback','fdel','fsend','eback'].forEach(k=>$(k).disabled=busy);if(busy&&step===5)$('fsave').textContent=t.wait;if(busy&&step===8)$('fsend').textContent=t.wait;$('sending').hidden=!(busy&&step===8);$('sending').textContent=t.sending.replace('{m}',()=>$('femail').value.trim());$('sent').textContent=(known?t.sentk:t.sent).replace('{m}',()=>$('femail').value.trim());$('yes').disabled=$('no').disabled=busy;if(busy)$('yes').textContent=t.wait;
@@ -123,18 +124,32 @@ const draw=()=>{
 };
 const go=s=>{step=s;err='';draw();scrollTo(0,0)};
 const call=async(url,opt)=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),25000);try{return await(await fetch(url,{...opt,signal:c.signal})).json()}finally{clearTimeout(k)}};
-const where=()=>new Promise(r=>{if(!$('place').checked||!navigator.geolocation)return r({});
-  const k=setTimeout(()=>r({}),12000);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(k);r({lat:p.coords.latitude,lng:p.coords.longitude})},()=>{clearTimeout(k);r({})},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
+// The search starts when the helper opens this step, so there is time to press Allow. Nothing is sent before "Yes".
+const locate=()=>{
+  if(!API||loc.s==='wait'||loc.p||!$('place').checked)return;
+  const me=loc={s:'wait',p:null,left:2};draw();
+  const end=s=>{if(me.s==='wait'&&s)me.s=s;if(me===loc)draw();if(me.s!=='wait')me.tell?.()};
+  if(!navigator.geolocation)return end('locFail');
+  const got=g=>{const c=g.coords;if(!me.p||c.accuracy<me.p.acc)me.p={lat:c.latitude,lng:c.longitude,acc:c.accuracy};me.s='locOk';end()};
+  const bad=e=>{me.left--;end(e.code===1?'locDeny':me.left?'':'locFail')};
+  navigator.geolocation.getCurrentPosition(got,bad,{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+  navigator.geolocation.getCurrentPosition(got,bad,{enableHighAccuracy:true,timeout:20000,maximumAge:60000});
+};
+const where=async()=>{
+  if(!$('place').checked)return{};
+  if(loc.s==='wait'){const me=loc;await new Promise(r=>{me.tell=r;setTimeout(r,12000)})}
+  return loc.p?{lat:loc.p.lat,lng:loc.p.lng}:{};
+};
 const start=async()=>{
   code=/^[ap]-[a-z0-9]{8}$/.exec(location.hash.slice(1))?.[0]||(API?'a-':'a-k7rm2xq9');
-  id=fresh();name='';demo=known=has=false;note=null;['hp','ha','hm'].forEach(k=>$(k).value='');$('fhagree').checked=false;res={};['fpin','femail','fname','fmail'].forEach(k=>$(k).value='');$('fagree').checked=false;$('phone').value='';$('place').checked=true;go(0);
+  id=fresh();name='';demo=known=has=false;note=null;['hp','ha','hm'].forEach(k=>$(k).value='');$('fhagree').checked=false;res={};loc={s:''};['fpin','femail','fname','fmail'].forEach(k=>$(k).value='');$('fagree').checked=false;$('phone').value='';$('place').checked=true;go(0);
   if(!API){if(location.hash==='#new'){code='p-w4hn8tc3';return go(4)}name='Kavindu';known=has=true;return draw()}
   if(code==='a-')return go(3);
   const mine=code;
   try{const r=await call(API+'?code='+encodeURIComponent(code));if(mine!==code)return;if(r.ok){name=String(r.name||'');demo=!!r.demo;has=!!r.hasHealth;known=true;draw()}else if(step<2)go(r.reason==='new'?4:3)}catch(e){}
 };
 ['si','ta','en'].forEach(k=>$('l-'+k).onclick=()=>{L=k;draw()});
-$('tell').onclick=()=>go(1);$('no').onclick=()=>go(0);
+$('tell').onclick=()=>{go(1);locate()};$('place').onchange=()=>{draw();locate()};$('no').onclick=()=>go(0);
 $('again').onclick=e=>{e.preventDefault();start()};
 $('yes').onclick=async()=>{
   if(busy)return;
