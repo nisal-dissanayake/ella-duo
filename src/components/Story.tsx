@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BASE } from "@/data/products";
+import { BLUR } from "@/data/blur";
 export function Story() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -21,8 +22,8 @@ export function Story() {
   return (
     <section id="story" className="story" ref={root} aria-label="One week, two bags">
       <div className="story-pin">
-        <div className="scene s-a"><img src={BASE + "/images/lifestyle/arch-weekday.webp"} alt="A commuter on a railway platform wearing ARCH" loading="lazy" /><h2>Weekdays<br />work.</h2></div>
-        <div className="scene s-b"><img src={BASE + "/images/lifestyle/peak-weekend.webp"} alt="A hiker above misty tea hills wearing PEAK" loading="lazy" /><h2>Weekends<br />wild.</h2></div>
+        <div className="scene s-a" style={BLUR.weekday}><img src={BASE + "/images/lifestyle/arch-weekday.webp"} alt="A commuter on a railway platform wearing ARCH" loading="lazy" /><h2>Weekdays<br />work.</h2></div>
+        <div className="scene s-b" style={BLUR.weekend}><img src={BASE + "/images/lifestyle/peak-weekend.webp"} alt="A hiker above misty tea hills wearing PEAK" loading="lazy" /><h2>Weekends<br />wild.</h2></div>
         <p className="credit">Scenes made with AI from our bag images</p>
       </div>
     </section>

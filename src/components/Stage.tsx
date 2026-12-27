@@ -3,7 +3,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNo
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
-import { PRODUCTS, type BagId, type Shot } from "@/data/products";
+import { BASE, PRODUCTS, type BagId, type Shot } from "@/data/products";
 import { useBag } from "@/lib/bag-context";
 import { clamp, rig } from "@/lib/rig";
 
@@ -106,7 +106,7 @@ function Rig({ loaded }: { loaded: Record<BagId, boolean> }) {
   return (
     <group ref={outer}>
       <group ref={tilt}>
-        <group ref={spin}>{Object.entries(loaded).map(([id, ok]) => ok && <Bag key={id} id={id as BagId} visible={shown === id} onReady={noop} />)}</group>
+        <group ref={spin}>{Object.entries(loaded).map(([id, ok]) => ok && <Bag key={id} id={id as BagId} visible={shown === id && loaded[bag]} onReady={noop} />)}</group>
         <group ref={shadow}><Shadow /></group>
       </group>
     </group>
@@ -118,6 +118,13 @@ function Loader({ id, onReady }: { id: BagId; onReady: (b: BagId) => void }) {
   useGLTF(PRODUCTS[id].model, false, true);
   useEffect(() => onReady(id), [id, onReady]);
   return null;
+}
+
+/** Tries a dropped download again before giving up. */
+function Retry({ id, onReady, onFail }: { id: BagId; onReady: (b: BagId) => void; onFail: () => void }) {
+  const [n, setN] = useState(0);
+  const fail = () => { if (n >= 4) return onFail(); setTimeout(() => { useGLTF.clear(PRODUCTS[id].model); setN(n + 1); }, 1500 * (n + 1)); };
+  return <Guard key={n} onFail={fail}><Suspense fallback={null}><Loader id={id} onReady={onReady} /></Suspense></Guard>;
 }
 
 class Guard extends Component<{ children: ReactNode; onFail: () => void }, { bad: boolean }> {
@@ -140,6 +147,9 @@ export default function Stage({ onReady }: { onReady: () => void }) {
   const any = loaded.arch || loaded.peak;
   useEffect(() => { if (!hasWebGL()) setFailed(true); rig.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; }, []);
   useEffect(() => { if (any || failed) { onReady(); const t = setTimeout(() => setSecond(true), 1200); return () => clearTimeout(t); } }, [any, failed, onReady]);
+  // both bags are in, so fetch the photos further down before anyone scrolls to them
+  const all = loaded.arch && loaded.peak;
+  useEffect(() => { if (all) document.querySelectorAll<HTMLImageElement>("main img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); }, [all]);
   // stop drawing while photo sections cover the stage
   useEffect(() => {
     const seen = new Set<Element>();
@@ -157,8 +167,8 @@ export default function Stage({ onReady }: { onReady: () => void }) {
     <Guard onFail={fail}>
       <Canvas aria-hidden className="!absolute inset-0" dpr={[1, 1.5]} frameloop={active ? "always" : "never"} camera={{ fov: FOV, near: .05, far: 30, position: [0, 0, 4] }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.2; }}>
-        <Suspense fallback={null}><Loader id={first.current} onReady={ready} /></Suspense>
-        {second && <Suspense fallback={null}><Loader id={first.current === "arch" ? "peak" : "arch"} onReady={ready} /></Suspense>}
+        <Retry id={first.current} onReady={ready} onFail={fail} />
+        {(second || bag !== first.current) && <Retry id={first.current === "arch" ? "peak" : "arch"} onReady={ready} onFail={fail} />}
         <directionalLight position={[-2.2, 2.6, 3]} intensity={1.5} color="#fff1e2" />
         <directionalLight position={[3, 1.5, -2]} intensity={1.6} color="#ffb27a" />
         <Environment frames={1} resolution={128}>
@@ -170,6 +180,7 @@ export default function Stage({ onReady }: { onReady: () => void }) {
         </Environment>
         <Rig loaded={loaded} />
       </Canvas>
+      {!loaded[bag] && any && <div className="stage-wait" key={bag}><img src={`${BASE}/images/studio/${bag}-cut.webp`} alt="" /><p className="glass">Getting the 3D view</p></div>}
     </Guard>
   );
 }

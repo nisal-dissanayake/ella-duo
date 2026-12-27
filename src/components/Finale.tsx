@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, Send } from "lucide-react";
 import { BASE, BRAND } from "@/data/products";
+import { BLUR } from "@/data/blur";
 import { Mark } from "./Nav";
 const PICK = { ARCH: "ARCH", PEAK: "PEAK", Both: "ARCH and PEAK" } as const, ASK = { "Price": "How much for", "When it is ready": "When can I get", "See it in person": "Where can I see" } as const;
 export function Finale() {
@@ -11,7 +12,7 @@ export function Finale() {
   const copy = async () => { try { await navigator.clipboard.writeText(msg); setSt("ok"); } catch { setSt("no"); } setTimeout(() => setSt(""), 4000); };
   return (
     <section id="contact" className="finale" aria-labelledby="fin-h">
-      <img className="finale-bg" src={BASE + "/images/lifestyle/duo-finale.webp"} alt="ARCH and PEAK side by side on a rock at dusk, with a stone arch bridge behind them" loading="lazy" />
+      <img className="finale-bg" style={BLUR.finale} src={BASE + "/images/lifestyle/duo-finale.webp"} alt="ARCH and PEAK side by side on a rock at dusk, with a stone arch bridge behind them" loading="lazy" />
       <motion.div className="finale-in" initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: 1, ease: [.2, .7, .2, 1] }}>
         <h2 id="fin-h">The Duo for your double life.</h2>
         <p className="points">ARCH carries your work. PEAK carries your adventure. Both are named after places in Ella.</p>

@@ -134,6 +134,7 @@ def build_peak():
     BOW = [(0, -.02), (.03, .002), (.1, .02), (.4, .034), (.7, .034), (.93, .026)]
     for i, sg in ((1, 1), (3, -1)):
         pts = [(invx(r[i], r[0]), 1-r[0], float(zb(r[0]))-float(ip(BOW, r[0])), r[i+1]*.66/800) for r in ROW]
+        x0, y0, z0, w0 = pts[0]; pts[0] = (x0, y0-.03, z0+.022, w0*.9)  # tuck the end inside the shoulder
         V, N, uv, F, _ = ribbon(pts, (0, 0, -1), .026, 70, uvf); g.add("strap", (V, N, uv, F), st)
         a, b, c, _ = pts[-1]; lo = (a, b-.03, c+.002)
         g.add("tab", ribbon([(a, b+.015, c-.006, .068), (a, b-.055, c-.004, .068)], (0, 0, -1), .012, 10), web)
@@ -145,7 +146,7 @@ def build_peak():
         g.add("webbing", ribbon([(a, fy+.02, fz-.008, .05), (a, fy-.03, fz-.008, .05), (a+sg*.05, fy-.055, fz-.012, .05), (a+sg*.15, fy-.025, fz-.02, .05), (sg*.33, .07, -.17, .05), (sg*.365, .15, -.12, .05), (sg*.355, .19, -.08, .05)], (sg*.35, -.35, -1), .006, 70, it=5), web)
     for sg in (1, -1):
         # main zip runs down the side to the pocket
-        pn = [surf(sg, sz, v, .001) for v, sz in ((.085, .9), (.13, .78), (.2, .62), (.28, .45), (.36, .3), (.44, .2), (.53, .14))]; pn[0] = (pn[0][0]-pn[0][1]*.012, pn[0][1])
+        pn = [surf(sg, sz, v, .001) for v, sz in ((.085, .9), (.13, .78), (.2, .62), (.28, .45), (.36, .3), (.44, .2), (.53, .14))]; pn[0] = (pn[0][0]-pn[0][1]*.03, pn[0][1])
         g.add("zip", strip([a for a, _ in pn], [b for _, b in pn], .044, .006, 70, 6), zipm)
         # gathered pocket hem with elastic cord
         pn = [surf(sg, sz, .547+.012*np.sin(k*1.7), .004)[0] for k, sz in enumerate(np.linspace(.72, -.86, 22))]
