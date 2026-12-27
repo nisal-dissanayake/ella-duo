@@ -13,6 +13,7 @@ import { Features } from "@/components/Features";
 import { Addons } from "@/components/Addons";
 import { Materials } from "@/components/Materials";
 import { Dimensions } from "@/components/Dimensions";
+import { Price } from "@/components/Price";
 import { Story } from "@/components/Story";
 import { Finale } from "@/components/Finale";
 const Stage = dynamic(() => import("@/components/Stage"), { ssr: false });
@@ -27,7 +28,7 @@ export default function Page() {
       <Nav />
       <div className="stage"><Room /><Stage onReady={onReady} /></div>
       <main>
-        <Hero ready={ready} /><Explorer /><Interior /><Features /><Addons /><Materials /><Dimensions /><Story /><Finale />
+        <Hero ready={ready} /><Explorer /><Interior /><Features /><Addons /><Materials /><Dimensions /><Price /><Story /><Finale />
       </main>
     </BagProvider></MotionConfig>
   );

@@ -7,7 +7,7 @@
 **Change something**
 - Text, features, sizes: `src/data/products.ts`. Then run `npm run build`.
 - Sizes: find `dims: dims({})` for each bag and add the measured values, for example `dims({ h: "44 cm", w: "30 cm" })`.
-- PEAK inside photo: add an `interior` list for `peak`, in the same shape as `arch`. The "Photo needed" box then disappears.
+- Prices: `price` of each bag and `DUO_PRICE`, in the same file.
 
 **Update the live site:** push to `main`. GitHub Actions builds it and puts it online in a few minutes.
 

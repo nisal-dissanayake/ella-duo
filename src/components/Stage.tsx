@@ -29,11 +29,10 @@ function Bag({ id, visible, onReady }: { id: BagId; visible: boolean; onReady: (
       const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
       if (!m) return;
       if (m.map) m.map.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
-      if (id === "peak" && m.name === "body") m.color.setScalar(.82);
       m.envMapIntensity = 1;
     });
     onReady();
-  }, [scene, gl, id, onReady]);
+  }, [scene, gl, onReady]);
   return <primitive object={scene} position={[0, -.5, 0]} visible={visible} />;
 }
 

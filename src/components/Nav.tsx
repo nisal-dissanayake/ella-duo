@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useBag } from "@/lib/bag-context";
 import { BRAND, PRODUCTS, type BagId } from "@/data/products";
-const LINKS = [["explore", "360°"], ["interior", "Inside"], ["features", "Features"], ["materials", "Materials"], ["size", "Size"], ["story", "Story"]] as const;
+const LINKS = [["explore", "360°"], ["interior", "Inside"], ["features", "Features"], ["materials", "Materials"], ["size", "Size"], ["price", "Price"], ["story", "Story"]] as const;
 
 export function Mark() { return <svg viewBox="0 0 48 26" aria-hidden className="mark"><path d="M3 24V12a8 8 0 0 1 16 0v12" /><path d="M23 24 34 3l11 21" /></svg>; }
 

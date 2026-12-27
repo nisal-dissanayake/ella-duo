@@ -1,14 +1,14 @@
-"""Builds arch.glb / peak.glb from the packshots (front, back, side).
+"""Builds arch.glb from the packshots (peak.glb: see build_peak.py) (front, back, side).
 Body = lofted superellipse whose outline is measured from the photos; the photos are
 baked onto it by surface direction. Straps, handles and pullers are separate geometry.
-usage: python build_models.py <image dir> <out dir> [arch|peak]"""
+usage: python build_models.py <image dir> <out dir> [arch]"""
 import os, sys, io, json, struct
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np
 from PIL import Image, ImageFilter
 
 SRC, OUT = sys.argv[1:3]
-WHICH = sys.argv[3:] or ["arch", "peak"]
+WHICH = sys.argv[3:] or ["arch"]
 f32 = np.float32
 def ip(rows, x): r = np.array(rows, float); return np.interp(x, r[:, 0], r[:, 1])
 def ss(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -32,15 +32,6 @@ CFG = {
   smax=[(290,606),(330,632),(945,632)],
   f2s=[(0,0),(.167,.195),(.26,.29),(.443,.46),(.47,.51),(.93,.905),(1,1)], f2b=[(0,0),(.466,.513),(1,1)],
   asp=.775, n=5.5, leather=(94,80,70)),
- "peak": dict(
-  front=dict(img="peak_front", s=700, top=101, bot=656, c=354, hw=[(98,62),(104,95),(112,118),(125,138),(140,150),(165,160),(200,170),(235,176),(300,180),(400,184),(425,187),(440,192),(500,195),(540,193),(580,185),(620,166),(645,154),(660,140)]),
-  back=dict(img="pback", s=600, top=56, bot=528, c=300, hw=[(55,68),(65,104),(80,124),(100,136),(130,141),(200,146),(330,157),(345,172),(400,174),(450,171),(500,158),(530,140)]),
-  side=dict(img="pside", s=600, top=74, bot=562),
-  F=[(66,300),(72,262),(80,242),(100,203),(120,189),(160,190),(200,187),(300,183),(400,180),(450,183),(500,198),(530,222),(555,246),(566,262)],
-  B=[(66,322),(72,350),(80,360),(100,372),(120,383),(160,392),(200,397),(300,411),(400,417),(450,417),(500,414),(530,403),(555,378),(566,365)],
-  smax=[(60,360),(100,370),(160,388),(300,406),(500,410),(566,362)],
-  f2s=[(0,0),(.59,.58),(1,1)], f2b=[(0,0),(.59,.60),(1,1)],
-  asp=.70, n=3.4, leather=(176,118,110)),
 }
 VB = .95  # part of the texture height used by the body; the rest is the base
 
@@ -279,25 +270,7 @@ def build(name):
             g.add("puller_head", ribbon([(cx, cy+L/2+.018, cz-.004, .017), (cx, cy+L/2-.006, cz, .012)], (0, 0, 1), .009, 8), met)
         pz = lambda b: zp(float(ip(c["F"], bag.rows(np.array(1-fy(b)))[1]))-58)
         puller(fx(279), fy(684), pz(684)+.012)
-    else:
-        k = 1; fy = lambda b: 1-(b-c["front"]["top"])/(c["front"]["bot"]-c["front"]["top"])
-        pink = g.mat("pink", pbrMetallicRoughness=dict(baseColorTexture=dict(index=g.tex(weave(256, (222, 166, 155), .92, .14), 85)), metallicFactor=0, roughnessFactor=.8))
-        for sg in (-1, 1):
-            zs = [(sg*.105, 1.0, 352, .13), (sg*.125, 1.055, 372, .135), (sg*.14, 1.06, 400, .135), (sg*.145, 1.0, 432, .135), (sg*.145, .85, 455, .135), (sg*.15, .65, 468, .13), (sg*.175, .45, 470, .12), (sg*.21, .3, 460, .09), (sg*.22, .26, 455, .06)]
-            pts = [(a, b, zp(p), w) for a, b, p, w in zs]
-            # frame needs an outward direction that turns over the top
-            q = smooth(pts, 90); T = np.gradient(q[:, :3], axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True)
-            S = np.broadcast_to([1., 0, 0], T.shape); O = np.cross(S, T); O /= np.linalg.norm(O, axis=1, keepdims=True)
-            if O[60, 2] > 0: O = -O
-            S = np.cross(T, O); a = np.linspace(0, 2*np.pi, 25); ex = np.sign(np.cos(a))*np.abs(np.cos(a))**.25; ey = np.sign(np.sin(a))*np.abs(np.sin(a))**.6
-            for nm_, off, th, wd, mt in (("strap", 0, .02, 1, pink), ("lining", -.012, .01, .92, web)):
-                P = q[:, None, :3]+S[:, None]*(ex[None, :, None]*q[:, 3][:, None, None]/2*wd)+O[:, None]*((ey*th/2+off)[None, :, None])
-                V, N, uv, F = grid_mesh(P, np.stack(np.broadcast_arrays(ex[None]*2, np.linspace(0, 20, 90)[:, None]), -1), True)
-                if ((V-np.repeat(q[:, :3]+O*off, 25, 0))*N).sum() < 0: F = F[:, ::-1]; N = -N
-                g.add(f"{nm_}_{sg}", (V, N, uv, F), mt)
-            e = pts[-1]; g.add("buckle", ribbon([(e[0], e[1]+.015, e[2], .05), (e[0], e[1]-.03, e[2], .05)], (0, 0, -1), .02, 8), rub)
-            g.add("adjuster", ribbon([(e[0], e[1]-.02, e[2], .03), (sg*.27, .17, zp(445), .03), (sg*.3, .12, zp(415), .03), (sg*.29, .1, zp(385), .03)], (sg*.5, -.3, -1), .005, 40, it=6), pink)
-        g.add("grab", ribbon([(-.085, .985, zp(345), .03), (-.075, 1.03, zp(348), .032), (-.03, 1.058, zp(350), .034), (.03, 1.058, zp(350), .034), (.075, 1.03, zp(348), .032), (.085, .985, zp(345), .03)], (0, 0, 1), .012, 40), pink)
     g.save(f"{OUT}/{name}.glb")
 
-for n in WHICH: build(n)
+if __name__ == "__main__":
+    for n in WHICH: build(n)

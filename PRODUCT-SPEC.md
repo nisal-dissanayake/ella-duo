@@ -4,16 +4,25 @@
 |---|---|---|
 | Idea | Nine Arch Bridge. Weekdays. | Little Adam's Peak. Weekends. |
 | For | Young professionals 22-28, then university students 19-24 | The same people on their days off, and visitors to Ella |
-| Proof | Photos of the real bag | One listing photo. Bag not arrived |
-| Outside | Brown-grey PU leather, black webbing, metal pullers, coated zips | Cream shell, dusty pink sides and base, dark grey mesh |
-| Inside | Mauve lining, divider sleeve, slip pocket, zipped mesh pocket, rear compartment | Unknown |
+| Proof | Photos of the real bag | Photos and a video of the real bag, which we customise |
+| Outside | Brown-grey PU leather, black webbing, metal pullers, coated zips | Cream water-resistant fabric, webbing handle, cord pullers, black cord locks and buckles |
+| Inside | Mauve lining, divider sleeve, slip pocket, zipped mesh pocket, rear compartment | Cream lining, two open pockets, one small zip pocket, long front pocket |
+| Price | Rs 13,990 | Rs 6,500 |
 
-**On ARCH now:** roll-top, quick zip pocket, two hidden zips, covered zips, side slip pockets, rear compartment, mesh back, padded straps, luggage strap, snap handles.
+The Ella Duo (both bags): Rs 18,500.
 
-**ARCH ideas, shown as "Concept":** Daily Kit pods, monsoon dry zone, GPS, solar, RFID pocket, hidden back pocket, cable pouch, key leash, reflective strips, initials and charms, ARCH Talks.
+**On ARCH now:** expandable roll-top, ID card pocket, two hidden zips, Hair-Safe zips, side slip pockets, rear compartment, mesh back, padded straps, trolley strap, snap handles.
 
-**PEAK, seen in the photo:** arched front pocket, mesh bottle pockets, compression straps, bungee cords, wide straps, base loops.
+**Planned for ARCH:** laptop sleeve, file sleeve, tablet pocket, pen organizer, desk mode, hidden back pocket, cash and key pocket, RFID pocket, grooming pouch, cable pouch, lunch pod, ARCH Talks.
 
-**PEAK ideas, shown as "Planned, not final":** Leech-Guard pocket, trail hat, cooling towel, insulated pouch, GPS and solar, Ella Duo Club.
+**On PEAK now:** long front pocket, wide main zip, drawstring side pockets, hidden back pocket, padded straps, strap adjusters, top handle.
 
-**Still missing (never guessed on the site):** height, width, depth, weight, capacity and laptop size for both bags, price, PEAK interior, PEAK fabric types, launch date.
+**Planned for PEAK:** Leech-Guard pouch, rain cover, hiking hat, cooling towel, glasses compartment, hip belt, key finder clip, convertible carry, Ella Duo Club.
+
+**Both:** modular pouches, medicine pouch ("helps protect medicine from heat", nothing stronger), upgradeable design, replaceable parts. GPS tracker, emergency QR tag and solar panel are concept mock-ups. The site must not say they work.
+
+**Say "water-resistant", not "waterproof", for PEAK.** Our own water test is still to come.
+
+**Still missing (never guessed on the site):** height, width, depth, weight, capacity and laptop size for both bags, launch date.
+
+**Not ours, so keep it off the pictures:** the original maker's label, printed lining and zip pull on PEAK.
