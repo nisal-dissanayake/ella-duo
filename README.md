@@ -11,6 +11,8 @@
 
 **Update the live site:** push to `main`. GitHub Actions builds it and puts it online in a few minutes.
 
+**Live tracker:** the page is in `public/track/` and opens at `/track/`. Its server code is `tracker-server/Code.gs` (Google Apps Script). After changing it, run `node tracker-server/test.js`. Put the server's address in `public/track/config.js`. Never put the owner PIN in this repository, because everyone can see it.
+
 **Edit live:** `npm install`, then `npm run dev`.
 
 Built with Next.js, TypeScript, Tailwind, Three.js, React Three Fiber, Drei, GSAP, Framer Motion and Lucide.

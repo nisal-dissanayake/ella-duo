@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ella live tracker</title>
+<meta name="claude:search" content="A live GPS tracking screen for the ARCH and PEAK bags of Ceylon Ella Co. A 3D terrain map in deep green shows a moving bag, its trail, speed, height and battery, with a safe zone and a guard alarm. Includes a Start here guide, a simulated demo journey, and a screen to connect a phone or a real GPS tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0e2a20">
+<link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="app.css"></head>
+<body data-mode="demo" data-bag="peak">
+<div id="map" aria-label="Map of the bags"></div>
+<div id="wait"><svg viewBox="0 0 34 20" aria-hidden="true"><path fill="#fff" d="M0 20V10a8 8 0 0 1 16 0v10h-4.6V10a3.4 3.4 0 0 0-6.8 0v10z"/><path fill="#f58a4e" d="M17.5 20 26 2l8 18h-5.2L25.9 12.6 22.7 20z"/></svg><p id="waitp">Loading the hills of Ella</p></div>
+
+<header class="glass" id="top">
+  <svg class="mark" viewBox="0 0 34 20" aria-hidden="true"><path fill="#fff" d="M0 20V10a8 8 0 0 1 16 0v10h-4.6V10a3.4 3.4 0 0 0-6.8 0v10z"/><path fill="#f58a4e" d="M17.5 20 26 2l8 18h-5.2L25.9 12.6 22.7 20z"/></svg>
+  <h1>Ceylon Ella Co. <span>Live tracker</span></h1>
+  <div class="seg" id="modes" role="group" aria-label="Demo or live"><button data-m="demo" aria-pressed="true">Demo</button><button data-m="live" aria-pressed="false">Live</button></div>
+  <button class="btn ghost" id="connect">Connect</button>
+  <button class="btn" id="start">Start here</button>
+</header>
+<p id="ribbon" class="glass" role="status"></p>
+<div id="alarm" class="glass" role="alert" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 10v5M12 17.6v.2"/></svg><div><b></b><span></span></div><button class="btn" id="calm">I have my bag</button></div>
+
+<aside id="left" class="pane">
+  <div id="bags" role="group" aria-label="Choose a bag"></div>
+  <section class="glass" id="now" data-tab="bag">
+    <h2 id="place"></h2><p id="when"></p>
+    <dl id="stats"><div><dt>Speed</dt><dd id="s-speed"></dd></div><div><dt>Height</dt><dd id="s-alt"></dd></div><div><dt>Distance</dt><dd id="s-dist"></dd></div><div><dt>Battery</dt><dd id="s-bat"></dd></div></dl>
+    <figure id="climb"><figcaption></figcaption><svg role="img"></svg></figure>
+    <ol id="stops"></ol>
+    <a id="gmap" target="_blank" rel="noopener">Open this place in Google Maps</a>
+    <button class="btn wide" id="more" hidden>Connect a bag</button>
+  </section>
+</aside>
+<aside id="right" class="pane">
+  <section class="glass" id="safe" data-tab="safety">
+    <h2>Keep it safe</h2>
+    <label class="sw"><span><b>Guard</b><small>I put my bag down. Tell me if it moves.</small></span><input type="checkbox" id="guard" role="switch"></label>
+    <button class="btn wide" id="theft" hidden>Act out a theft</button>
+    <label class="sw"><span><b>Safe zone</b><small>Tell me if my bag leaves this circle.</small></span><input type="checkbox" id="zone" role="switch"></label>
+    <label id="rad" hidden>Circle size <output id="radv"></output><input type="range" id="radr" min="100" max="2000" step="50" value="300"></label>
+    <p class="note">Alerts show on this screen while it is open.</p>
+  </section>
+  <section class="glass" id="act" data-tab="activity"><h2>What happened</h2><ol id="log"></ol></section>
+</aside>
+<nav id="tabs" class="glass" aria-label="Details"><button data-t="bag" aria-pressed="true">Bag</button><button data-t="safety" aria-pressed="false">Safety</button><button data-t="activity" aria-pressed="false">Activity</button></nav>
+
+<div id="player" class="glass">
+  <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="pl" d="M8 4.5v15L19.5 12z"/></svg></button>
+  <time id="clock"></time><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Move through the journey">
+  <button id="rate" aria-label="Demo speed"></button>
+</div>
+<div id="tools" class="glass" role="group" aria-label="Map controls">
+  <button id="z-in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="z-out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="follow" aria-label="Follow the bag" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button>
+  <button id="tilt" aria-label="3D view" aria-pressed="true">3D</button>
+  <button id="island" aria-label="See all of Sri Lanka"><svg viewBox="0 0 24 24"><path d="M10 2.5c2 1 2.300 3 4 5.500s4 5 4 8.500-2.500 5-5.500 5S7 19 7 15s.5-5 1-7.500S8 3.500 10 2.500z"/></svg></button>
+</div>
+<p id="credit">Map: © OpenStreetMap contributors, Overture Maps, Mapzen</p>
+
+<div id="tour" hidden><div id="hole"></div><div id="card" class="glass solid" role="dialog" aria-modal="true" aria-labelledby="t-h"><p id="t-n"></p><h2 id="t-h"></h2><p id="t-p"></p><div class="row"><button class="btn ghost" id="t-x">Close</button><button class="btn ghost" id="t-b">Back</button><button class="btn" id="t-f">Next</button></div></div></div>
+
+<dialog id="dlg" class="glass solid" aria-labelledby="d-h">
+  <form method="dialog"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  <h2 id="d-h" tabindex="-1" autofocus>Connect a bag</h2>
+  <div class="seg" id="dtabs" role="group" aria-label="Connection steps"><button data-d="server" aria-pressed="true">Server</button><button data-d="phone" aria-pressed="false">Phone in bag</button><button data-d="gps" aria-pressed="false">GPS tracker</button></div>
+
+  <form data-p="server" id="f-server"><p>The server keeps the bag's place private. Without the owner PIN, nobody can see it.</p>
+    <label>Server address<input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" required></label>
+    <label>Owner PIN<input id="pin" type="password" autocomplete="off" required></label>
+    <button class="btn wide">Connect</button><p class="msg" role="status"></p><button type="button" class="link" id="forget" hidden>Disconnect this device</button></form>
+
+  <form data-p="phone" id="f-phone" hidden><p>Open this page on a spare phone, start sharing, and put the phone in the bag. The phone uses its own GPS and data.</p>
+    <label>This phone is in<select id="p-bag"><option value="peak">PEAK</option><option value="arch">ARCH</option></select></label>
+    <button class="btn wide" id="share">Start sharing from this phone</button><p class="msg" role="status"></p>
+    <p class="note">Keep this page open and the screen on. Most phones stop sharing when the screen locks.</p></form>
+
+  <form data-p="gps" id="f-gps" hidden><p>The tracker sends its place through a SIM to a tracker service. This app reads it from there.</p>
+    <details><summary>Before you buy: check these 5 things</summary><ul><li>It has its own battery. Many trackers here need a car's power.</li><li>It works on 4G. Older ones use only 2G.</li><li>You can change its server address by SMS, so it isn't locked to the maker's app.</li><li>flespi or Traccar lists its model as supported.</li><li>It is small enough for the bag's inside pocket.</li></ul></details>
+    <details><summary>When the tracker arrives</summary><ol><li>Put in a SIM with a small data plan. Turn off its SIM PIN lock first.</li><li>Make a free account at flespi, and add the tracker there. It gives you a server name and a port.</li><li>Send the tracker the two SMS messages from its manual: one for your SIM's APN, one for the server name and port.</li><li>Take it outside, under open sky, and wait until flespi shows a position.</li><li>Fill in the boxes below and press the button.</li></ol><p class="note">For SinoTrack models, users report these messages: <code>8030000 APN</code> and <code>8040000 SERVER PORT</code>. Check your own manual.</p></details>
+    <div class="two"><label>Bag<select id="g-bag"><option value="peak">PEAK</option><option value="arch">ARCH</option></select></label>
+    <label>Service<select id="g-src"><option value="flespi">flespi</option><option value="traccar">Traccar</option></select></label></div>
+    <label id="g-srvl" hidden>Traccar server<input id="g-srv" type="url" value="https://demo.traccar.org"></label>
+    <div class="two"><label>Device ID number<input id="g-dev" inputmode="numeric" autocomplete="off" required></label>
+    <label>Access token<input id="g-tok" type="password" autocomplete="off"></label></div>
+    <button class="btn wide">Save and test</button><p class="msg" role="status"></p></form>
+</dialog>
+<script src="vendor/maplibre-gl.js"></script><script src="config.js"></script><script src="map.js"></script><script src="app.js"></script>
+</body></html>
