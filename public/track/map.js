@@ -81,13 +81,16 @@ function detailLayers(src, z) {
   ];
 }
 
+// MapLibre reads the screen back many times a second to see if a hill hides a marker. That is slow on laptops, and ours always show.
+const marker = o => Object.assign(new maplibregl.Marker(o), { _updateOpacity() {} });
+
 async function buildMap(progress) {
   let n = 0; const step = p => p.then(v => { progress(++n / 4); return v; });
   const [lk, ella, cmb, routes] = await Promise.all(['lk', 'ella', 'cmb', 'routes'].map(f => step(getJson(`data/${f}.json`))));
   const dem = { type: 'raster-dem', tiles: ['dem://{z}/{x}/{y}'], tileSize: 256, encoding: 'terrarium', minzoom: 6, maxzoom: 13 };
   const L = (id, k, type, paint, extra) => ({ id: 'lk-' + id, source: 'lk', type, filter: ['==', ['get', 'k'], k], paint, ...extra });
   const map = new maplibregl.Map({
-    container: 'map', attributionControl: false, center: [81.055, 6.872], zoom: 13.4, pitch: 58, bearing: 20, maxPitch: 72, minZoom: 6, maxZoom: 18.5, maxBounds: [[76.5, 3.5], [85, 12]], cooperativeGestures: false,
+    container: 'map', attributionControl: false, center: [81.055, 6.872], zoom: 13.4, pitch: 58, bearing: 20, maxPitch: 72, minZoom: 6, maxZoom: 18.5, pixelRatio: Math.min(devicePixelRatio, 1.5), maxBounds: [[76.5, 3.5], [85, 12]], cooperativeGestures: false,
     style: {
       version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
       sky: { 'sky-color': '#5f8f86', 'horizon-color': '#c9d9c4', 'fog-color': '#a8c3b2', 'sky-horizon-blend': .7, 'horizon-fog-blend': .7, 'fog-ground-blend': .72, 'atmosphere-blend': 0 },
@@ -107,8 +110,8 @@ async function buildMap(progress) {
   await new Promise(r => map.once('load', r));
   for (const [name, lon, lat, z] of PLACES) {
     const el = document.createElement('div'); el.className = 'spot'; el.textContent = name;
-    new maplibregl.Marker({ element: el, anchor: 'left', opacityWhenCovered: '0.25' }).setLngLat([lon, lat]).addTo(map);
-    const f = () => { const q = map.getZoom(); el.hidden = z > 0 ? q < z : q > -z; }; map.on('zoom', f); f();
+    let on = false; const mark = marker({ element: el, anchor: 'left' }).setLngLat([lon, lat]);
+    const f = () => { const q = map.getZoom(), show = z > 0 ? q >= z : q <= -z; if (show !== on) { on = show; on ? mark.addTo(map) : mark.remove(); } }; map.on('zoom', f); f();
   }
   streets(map);
   return { map, routes, towns: lk.town };
@@ -126,7 +129,7 @@ async function streets(map) {
     { id: 'omt-bld', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': COL.bld, 'fill-opacity': .8 } },
     { id: 'omt-names', type: 'symbol', source: 'omt', 'source-layer': 'transportation_name', minzoom: 14, layout: { 'symbol-placement': 'line', 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']], 'text-font': ['Noto Sans Regular'], 'text-size': 13 }, paint: { 'text-color': '#fff', 'text-halo-color': '#0b2219', 'text-halo-width': 1.6 } }
   ];
-  const before = map.getStyle().layers.find(l => l.id.startsWith('ella-')).id; ls.forEach(l => map.addLayer(l, l.type === 'symbol' ? undefined : before));
+  const before = map.getStyle().layers.find(l => l.id.startsWith('ella-')).id; ls.forEach(l => map.addLayer(l, l.type === 'symbol' ? 'ella-bld' : before));
   let shown = true;
   const f = () => { const c = map.getCenter().toArray(), s = !Object.values(BOX).some(b => inBox(c, b)); if (s !== shown) { shown = s; ls.forEach(l => map.setLayoutProperty(l.id, 'visibility', s ? 'visible' : 'none')); } };
   map.on('moveend', f); f();

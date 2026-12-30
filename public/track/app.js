@@ -86,9 +86,10 @@ function setup(b) {
   add('zone', { 'fill-color': '#fff', 'fill-opacity': .13 }, { type: 'fill' }); add('zone', { 'line-color': '#fff', 'line-width': 2, 'line-dasharray': [2, 2] }, { id: 'zone-l', type: 'line' });
   add('plan', { 'line-color': '#fff', 'line-opacity': .75, 'line-width': 3, 'line-dasharray': [.1, 2] });
   for (const id of IDS) { add('trail-' + id, { 'line-color': '#0b2219', 'line-width': 9, 'line-opacity': .5 }); add('trail-' + id, { 'line-color': BAG[id].c, 'line-width': 5 }, { id: 'trail-in-' + id, type: 'line' }); }
+  for (const l of ['ella-bld', 'cmb-bld']) map.moveLayer(l); // 3D buildings last: the flat layers can then be drawn on the hills once and kept
   for (const id of IDS) {
     const el = document.createElement('div'); el.className = 'pin'; el.style.setProperty('--c', BAG[id].c); el.innerHTML = `<em></em><i></i><img src="img/${id}.webp" alt="${BAG[id].name}">`; el.addEventListener('click', () => pick(id));
-    pins[id] = new maplibregl.Marker({ element: el, opacityWhenCovered: '1' }).setLngLat(S.demo[id].pos).addTo(map);
+    pins[id] = marker({ element: el }).setLngLat(S.demo[id].pos).addTo(map);
     const c = document.createElement('button'); c.className = 'glass'; c.dataset.b = id; c.innerHTML = `<b>${BAG[id].name}</b><span></span><img src="img/${id}.webp" alt="">`; c.addEventListener('click', () => pick(id)); $('bags').append(c);
   }
   for (const e of ['dragstart', 'wheel', 'touchmove']) map.on(e, ev => { if (e === 'dragstart' || e === 'touchmove' && ev.points.length > 1) setFollow(false); });
